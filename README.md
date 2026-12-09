@@ -20,7 +20,7 @@ The model is built programmatically by the script in this repo, so the whole str
 | Block | Type | Role |
 | --- | --- | --- |
 | `Reference_Temperature` | Constant | Setpoint, value 5 |
-| `Error` | Sum (+-) | Setpoint minus measured temperature |
+| `Error` | Sum (+-) | Measured temperature minus setpoint (reference into the - port, feedback into the + port) |
 | `PI_Controller` | PID Controller | P = 0.15, I = 0.003, D = 0 |
 | `Fan_Limit` | Saturation | Fan command clamped to [0, 1] |
 | `Fan_Cooling` | Gain | Turns the limited command into cooling effort (gain 30) |
@@ -31,6 +31,8 @@ The model is built programmatically by the script in this repo, so the whole str
 | `Temperature_Data` | To Workspace | Logs the response as `temperature_data` |
 
 Signal path: `Reference_Temperature -> Error -> PI_Controller -> Fan_Limit -> Fan_Cooling -> Net_Heat -> Thermal_System -> Error`, with the step disturbance summed into `Net_Heat` and the plant output branched to the scope and the workspace variable.
+
+Sign convention: the reference enters the `Error` block's - port and the measured temperature its + port, so the error is measured temperature minus setpoint. Cooling is subtracted at `Net_Heat`, which makes that sign negative feedback: running hotter than the target raises the fan command, and the extra cooling pulls the temperature back down.
 
 ## Parameters
 
