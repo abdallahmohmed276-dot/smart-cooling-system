@@ -2,7 +2,7 @@
 
 Closed-loop thermal control model built in MATLAB/Simulink: a PI controller drives a cooling fan to hold a thermal system at a 5 °C reference against a step heat disturbance.
 
-![Closed-loop block diagram](smart-cooling-block-diagram.png)
+![Smart Cooling System model open in Simulink](smart-cooling-model.jpg)
 
 ## Overview
 
@@ -49,9 +49,13 @@ Sign convention: the reference enters the `Error` block's - port and the measure
 
 ## Results
 
-![Closed-loop step response](smart-cooling-response.png)
+![Smart Cooling System response](smart-cooling-response.jpg)
 
-*Closed-loop response reproduced from the model's own parameters and controller settings. It is a re-plot of the simulated output, not a screenshot taken inside MATLAB.*
+*Response plotted in MATLAB from this model's simulation.*
+
+![Temperature trace in the Scope](smart-cooling-scope.jpg)
+
+*Temperature_Scope output from the same run.*
 
 The temperature starts at 0, climbs through the 5 °C setpoint while the fan saturates at 1, overshoots to about 7.65 °C at 373 s, and settles back to the 5 °C target well inside the 2000 s run.
 
@@ -61,10 +65,11 @@ The temperature starts at 0, climbs through the 5 °C setpoint while the fan sat
 | --- | --- |
 | `Smart_Cooling_System.slx` | Simulink model |
 | `build_smart_cooling_system.m` | Script that rebuilds the model, simulates it and plots the response |
-| `smart-cooling-block-diagram.png` | Block diagram of the model |
-| `smart-cooling-response.png` | Closed-loop response figure |
+| `smart-cooling-model.jpg` | Model open in Simulink |
+| `smart-cooling-response.jpg` | Closed-loop response figure |
+| `smart-cooling-scope.jpg` | Scope output |
 
-GitHub cannot preview Simulink files, which is why the block diagram above is included as an image.
+GitHub cannot preview Simulink files, which is why a screenshot of the model is included above.
 
 ## How to run
 
